@@ -6,3 +6,6 @@ allowBuilds:
   esbuild: true
   protobufjs: true
   ssh2: true
+
+minimumReleaseAgeExclude:
+  - node-pg-migrate@9.0.1

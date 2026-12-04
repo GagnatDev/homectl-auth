@@ -1,7 +1,7 @@
 # ── Build stage ──────────────────────────────────────────────────────────────
-FROM node:24.22.3-alpine AS builder
+FROM node:24.23.0-alpine AS builder
 
-RUN corepack enable && corepack prepare pnpm@12.24.0 --activate
+RUN corepack enable && corepack prepare pnpm@12.26.0 --activate
 
 WORKDIR /app
 
@@ -27,7 +27,7 @@ RUN pnpm --filter @homectl/web build
 RUN pnpm --filter @homectl/server deploy --prod --legacy /app/deploy
 
 # ── Runtime stage ─────────────────────────────────────────────────────────────
-FROM node:24.22.3-alpine AS runtime
+FROM node:24.23.0-alpine AS runtime
 
 WORKDIR /app
 
