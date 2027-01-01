@@ -9,3 +9,8 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - node-pg-migrate@9.0.1
+
+# glob 14.x is legacy and unpatched for GHSA-ph72-6qx5-m2gq / GHSA-w4g8-mp59-hhc3.
+# node-pg-migrate@9.0.1 still pins glob ~14.0.0; override to the patched 15.x line.
+overrides:
+  glob: 15.0.20
